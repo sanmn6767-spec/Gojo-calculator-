@@ -1,0 +1,32 @@
+# Gojo AI Calculator
+
+A Kivy Android calculator prototype with Arabic/English labels, a dark blue theme,
+scientific operations, and optional Gojo image assets.
+
+## Files
+- `main.py`: application source
+- `buildozer.spec`: Android packaging configuration
+- `.github/workflows/build.yml`: GitHub Actions workflow to build a debug APK
+- `gojo_top.png`: optional top anime-style image (add this yourself)
+- `gojo_bottom.png`: optional bottom chibi image (add this yourself)
+- `icon.png`: optional square app icon (add this yourself)
+
+The app still runs if the image files are absent; it shows a simple text placeholder.
+
+## Build from a phone using GitHub
+1. Create a GitHub repository named `GojoCalculator`.
+2. Upload the contents of this folder, preserving `.github/workflows/build.yml`.
+3. Make sure the default branch is named `main`.
+4. Open the repository's Actions tab.
+5. Run **Build Gojo Calculator APK** using **Run workflow**.
+6. When the run succeeds, open it and download the `Gojo-Calculator-APK` artifact.
+7. Extract the ZIP to get the APK.
+
+The first Android build can take a while. GitHub Actions builds on a cloud Linux runner;
+your phone only needs a browser and internet connection.
+
+## Notes
+- This first version is an offline scientific calculator with local calculation-step explanations.
+- It does not call a generative AI service and does not need an API key.
+- Do not put private API keys in the app source or a public repository.
+- The APK produced by this workflow is a debug build for personal testing.
