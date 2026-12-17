@@ -1,0 +1,52 @@
+            answer, steps = self.safe_calculate(expression)
+            self.last_expression = expression
+            self.last_answer = str(answer)
+            self.last_steps = steps
+            self.result.text = str(answer)
+        except Exception:
+            self.result.text = (
+                "عملية غير صحيحة" if self.lang == "ar"
+                else "Invalid calculation"
+            )
+
+    def explain(self, *_):
+        if not self.display.text.strip():
+            return
+        self.calculate()
+        if not self.last_expression:
+            return
+        if self.lang == "ar":
+            lines = [
+                f"المسألة: {self.last_expression}",
+                f"الناتج: {self.last_answer}",
+                "",
+                "خطوات الحساب:"
+            ]
+            lines += self.last_steps or ["تم تقييم التعبير الحسابي."]
+            title = "شرح غوجو"
+        else:
+            lines = [
+                f"Expression: {self.last_expression}",
+                f"Answer: {self.last_answer}",
+                "",
+                "Calculation steps:"
+            ]
+            lines += self.last_steps or ["The expression was evaluated."]
+            title = "Gojo's Explanation"
+
+        content = Label(
+            text="\n".join(lines),
+            color=color(WHITE), font_size=sp(15),
+            halign="left", valign="middle"
+        )
+        content.bind(size=lambda obj, val: setattr(obj, "text_size", val))
+        popup = Popup(
+            title=title, content=content,
+            size_hint=(0.9, 0.55),
+            background_color=color(PANEL)
+        )
+        popup.open()
+
+
+if __name__ == "__main__":
+    GojoCalculator().run()
